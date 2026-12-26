@@ -44,9 +44,9 @@ supaya makanan layak tidak berakhir jadi sampah dan modal kecil tidak mati di st
 <div class="stats" id="stats"></div><div id="rows"></div></section>
 </div><script>
 const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
-fetch('/api/sample').then(r=>r.text()).then(t=>inv.value=t);
+fetch('api/sample').then(r=>r.text()).then(t=>inv.value=t);
 run.onclick=async()=>{run.textContent='Agent bekerja…';
- const d=await(await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},
+ const d=await(await fetch('api/run',{method:'POST',headers:{'Content-Type':'application/json'},
  body:JSON.stringify({inventory:inv.value})})).json(); run.textContent='▶ Jalankan Agent';
  if(!d.ok){rows.innerHTML='<p>'+d.errors.join('<br>')+'</p>';return}
  trace.innerHTML=d.trace.map(s=>`<li><b>${s.tool}</b> — ${s.detail}</li>`).join('');
